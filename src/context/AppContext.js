@@ -8,6 +8,7 @@ const initialState = {
   movies: initialMovies,
   users: initialUsers,
   sidebarOpen: true,
+  notifications: [],
 };
 
 function reducer(state, action) {
@@ -37,6 +38,10 @@ function reducer(state, action) {
       };
     case 'TOGGLE_SIDEBAR':
       return { ...state, sidebarOpen: !state.sidebarOpen };
+    case 'ADD_NOTIFICATION':
+      return { ...state, notifications: [action.payload, ...state.notifications] };
+    case 'REMOVE_NOTIFICATION':
+      return { ...state, notifications: state.notifications.filter(n => n.id !== action.payload) };
     default:
       return state;
   }

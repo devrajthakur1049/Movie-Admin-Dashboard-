@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
+import Notification from '../Notification';
 import { useApp } from '../../context/AppContext';
 
 export default function Layout() {
@@ -15,6 +16,7 @@ export default function Layout() {
           <Outlet />
         </main>
       </div>
+      <Notification />
     </div>
   );
 }
